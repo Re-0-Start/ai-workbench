@@ -1,0 +1,372 @@
+{
+  "additional_components": [
+    {
+      "license": "MIT",
+      "name": "prettier",
+      "version": "3.10.3"
+    },
+    {
+      "license": "MIT",
+      "name": "ruff",
+      "version": "0.17.7"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "name": "VTracer",
+      "version": "1.0.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "tesseract.js-core",
+      "version": "7.0.0"
+    },
+    {
+      "license": "MIT",
+      "name": "@tesseract.js-data/chi_sim",
+      "version": "1.0.0"
+    },
+    {
+      "license": "MIT",
+      "name": "@tesseract.js-data/eng",
+      "version": "1.0.0"
+    }
+  ],
+  "js_packages": [
+    {
+      "license": "MPL-2.0",
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    {
+      "license": "ISC",
+      "name": "earcut",
+      "version": "3.2.4"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "playwright-core",
+      "version": "1.66.0"
+    },
+    {
+      "license": "MIT",
+      "name": "three",
+      "version": "0.187.0"
+    }
+  ],
+  "notes": [
+    "Binary FFmpeg license is recorded separately as GPLv3. imageio-ffmpeg is a wrapper.",
+    "Local Whisper engine and model notes mention MIT. Other components and model terms require separate confirmation.",
+    "OCR package license labels do not certify training data redistribution rights.",
+    "No code, model, executable or license grant from a third-party package is included."
+  ],
+  "other_programs": "FFmpeg, Whisper and optional desktop, SDK, drawing, browser and speech software are not included.",
+  "python_wheels": [
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "attrs",
+      "version": "26.1.0",
+      "wheel_sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT License",
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "wheel_sha256": "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-3-Clause",
+      "name": "click",
+      "version": "8.5.1",
+      "wheel_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "license_review": "BSD variant not specified in lock",
+      "lock_license": "BSD License",
+      "name": "colorama",
+      "version": "0.4.6",
+      "wheel_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "ddgs",
+      "version": "9.16.1",
+      "wheel_sha256": "9ac0b3c19d865a9bfbf7bc7cc8090bd43d1e7adfb083a017bbece360a22e21b6"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "PSFL",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "wheel_sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "wheel_sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT License",
+      "name": "ezdxf",
+      "version": "1.4.5",
+      "wheel_sha256": "3b8de3e74ef5190bf5e3c59797fb2edc01f7ed3252014b51aae7c7bb40db0fb3"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "wheel_sha256": "a1dedfe496cf57d0ff5f3874aaa87f618a61062e39d9cb6a8b809b87a8fe2ee9"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-2-Clause",
+      "name": "imageio-ffmpeg",
+      "version": "0.8.2",
+      "wheel_sha256": "c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "wheel_sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "wheel_sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-3-Clause",
+      "name": "lxml",
+      "version": "6.2.1",
+      "wheel_sha256": "312dcab1b25318de631490c7ba849bf4fcaa93715a3f79ac1ef05c4f2835a368"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT License",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "wheel_sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT License",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "wheel_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "mido",
+      "version": "1.3.3",
+      "wheel_sha256": "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "name": "numpy",
+      "version": "2.5.5",
+      "wheel_sha256": "e0608d1585557b68dcb6a70a41654f7536567960afad79d91752d2863b242b68"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "wheel_sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "Apache-2.0 OR BSD-2-Clause",
+      "name": "packaging",
+      "version": "26.4",
+      "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT-CMU",
+      "name": "pillow",
+      "version": "13.0.0",
+      "wheel_sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42"
+    },
+    {
+      "license_review": "missing license file path in lock",
+      "lock_license": "MIT License",
+      "name": "primp",
+      "version": "2.0.2",
+      "wheel_sha256": "92d6bdc98625ecb6f118aa8c5d5e4a9bd56681d3093710b33b3151d6cb01401c"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "wheel_sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-3-Clause",
+      "name": "pypdf",
+      "version": "7.4.0",
+      "wheel_sha256": "3a424a03c8eb7fee05a7224b74db97f117b2fadb1627bfdee0cf5b27561492e9"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "pypng",
+      "version": "0.20220715.0",
+      "wheel_sha256": "4a43e969b8f5aaafb2a415536c1a8ec7e341cd6a3f957fd5b5f32a4cfeed902c"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "pysubs2",
+      "version": "1.9.1",
+      "wheel_sha256": "4210ebedc54e8272e741fc5888a1721f74056bbd91b7aac7cc90b6559cd055b4"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "python-barcode",
+      "version": "0.16.1",
+      "wheel_sha256": "5776567478c9a0dae473374bb86631ba0b5ea99aaf302763b364e367ac51f367"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "wheel_sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "wheel_sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "wheel_sha256": "0a3a351f04dc124f9357512bdb80ac37cd1750cf1371da33e7cbb96d80ac865f"
+    },
+    {
+      "license_review": "BSD variant not specified in lock",
+      "lock_license": "BSD",
+      "name": "qrcode",
+      "version": "8.2",
+      "wheel_sha256": "16e64e0716c14960108e85d853062c9e8bba5ca8252c0b4d0231b9df4060ff4f"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "rapidfuzz",
+      "version": "3.14.7",
+      "wheel_sha256": "e6b63ab52c203cf11d76c97d23caf25b39e684d3da358cdbce416e7d31e79ddc"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "referencing",
+      "version": "0.37.0",
+      "wheel_sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "wheel_sha256": "3e93b2cd69a9830be33e03945cd7cda940a0a8bfcfbff41d6144f0cb0d3d8bd9"
+    },
+    {
+      "license_review": "BSD variant not specified in lock",
+      "lock_license": "BSD License",
+      "name": "segno",
+      "version": "1.6.6",
+      "wheel_sha256": "28c7d081ed0cf935e0411293a465efd4d500704072cdb039778a2ab8736190c7"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "MIT",
+      "name": "soupsieve",
+      "version": "4.1.5",
+      "wheel_sha256": "dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e"
+    },
+    {
+      "license_review": "BSD variant not specified in lock",
+      "lock_license": "BSD License",
+      "name": "tinycss2",
+      "version": "1.5.1",
+      "wheel_sha256": "3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "PSF-2.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-3-Clause",
+      "name": "webcolors",
+      "version": "25.10.0",
+      "wheel_sha256": "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d"
+    },
+    {
+      "license_review": "BSD variant not specified in lock",
+      "lock_license": "BSD License",
+      "name": "webencodings",
+      "version": "0.6.1",
+      "wheel_sha256": "7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b"
+    },
+    {
+      "license_review": "BSD variant not specified in lock",
+      "lock_license": "BSD",
+      "name": "xlrd",
+      "version": "2.0.2",
+      "wheel_sha256": "ea762c3d29f4cca48d82df517b6d89fbce4db3107f9d78713e48cd321d5c9aa9"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "BSD-2-Clause",
+      "name": "xlsxwriter",
+      "version": "3.3.6",
+      "wheel_sha256": "685797489e0a88470efa96c433ff463e0991edd136ca85f99811f549947efe0b"
+    },
+    {
+      "license_review": "check original terms",
+      "lock_license": "Apache-2.0",
+      "name": "zxing-cpp",
+      "version": "3.2.2",
+      "wheel_sha256": "54788ed1f06d6f9aedbd2bc43c3b1d49aba368248c02e3b769b4281e7b1def37"
+    }
+  ],
+  "runtimes": [
+    {
+      "license": "PSF-2.0",
+      "name": "CPython",
+      "version": "3.13.17"
+    },
+    {
+      "license": "See bundled Node.js notices in original installation",
+      "name": "Node.js",
+      "version": "24.14.1"
+    }
+  ],
+  "scope": "Local distribution reference only. Nothing listed here is bundled. This is not an installer or a project license."
+}
