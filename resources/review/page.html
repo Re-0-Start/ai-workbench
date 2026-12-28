@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI 工作台 · 匿名评选</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193e34;background:#f8f7f2;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1580px;margin:auto;padding:36px 4.7vw 64px}header,footer,label,.options{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:18px;border-bottom:1px solid #ced5ce}header b{letter-spacing:.13em;font-size:15px}
+em{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:#547267}
+h1{font:normal clamp(30px,4.2vw,58px)/1.25 "Songti SC","SimSun",serif;letter-spacing:.025em;margin:40px 0 13px}p{margin:0 0 26px;color:#456354}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:clamp(14px,2vw,28px);margin:30px 0}
+article{background:white;border:1px solid #deded4;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px #233c2e07}
+article:has(input:checked){outline:3px solid #277958;outline-offset:2px}
+img,video,audio{width:100%;display:block}img{aspect-ratio:1;object-fit:contain;background:#edece4;cursor:zoom-in}
+label{padding:10px 18px;cursor:pointer;user-select:none;gap:8px}strong{font:28px Georgia,serif;margin-right:auto}
+input{accent-color:#257050;width:18px;height:18px}label span{font-size:15px}footer{padding:21px 0 0;border-top:1px solid #ced5ce;flex-wrap:wrap}
+button{border:1px solid #a6b9ad;background:none;color:inherit;border-radius:99px;padding:10px 21px;font:inherit;cursor:pointer}
+button:enabled:hover{background:#dbe9e1}#copy{background:#154f3c;color:white;border-color:#154f3c}#copy:disabled{opacity:.45;cursor:auto}
+output{font-weight:600;overflow-wrap:anywhere}small{display:block;color:#617368;margin-top:16px}
+dialog{width:min(92vw,1000px);max-height:96vh;padding:5px;border:0;border-radius:12px}dialog img{object-fit:contain;cursor:zoom-out;max-height:88vh}
+dialog::backdrop{background:#0b1b15c9}
+@media(max-width:700px){main{padding:23px 5vw 44px}section{grid-template-columns:1fr 1fr;gap:12px}label{padding:9px;font-size:13px}strong{font-size:20px}
+label span{font-size:12px}.options{gap:10px}button{padding:9px 13px;font-size:14px}footer{align-items:stretch;flex-direction:column}header b{font-size:12px}h1{margin-top:26px}p{font-size:14px}}
+@media(max-width:396px){section{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><b>AI 工作台　/　匿名评选</b><em>@@COUNT@@ 件作品</em></header>
+<h1>哪一件最符合你的想法？</h1>
+<p>@@BRIEF@@</p>
+<section>@@CARDS@@</section>
+<footer><output aria-live="polite">可选一件，也可以并列保留。</output>
+<div class="options"><button id="all">全部并列</button><button id="copy" disabled>复制选择</button></div></footer>
+<small>点击图片可放大。复制后发给正在使用工作台的 AI，选择才会生效。页面离线运行，不会自动发送内容。</small>
+<em>@@ID@@</em>
+</main><dialog aria-label="放大预览"><img alt="作品细节"></dialog>
+<script>
+const inputs=Array.from(document.querySelectorAll('input')),out=document.querySelector('output'),all=document.getElementById('all'),copy=document.getElementById('copy');
+let line='';
+function update(){
+ const selected=inputs.filter(x=>x.checked).map(x=>x.value);
+ copy.disabled=!selected.length;
+ line=selected.length?'AI工作台评选 @@ID@@，保留 '+selected.join('、')+'。':'';
+ out.textContent=line||'可选一件，也可以并列保留。';
+ all.textContent=selected.length===inputs.length?'清空选择':'全部并列';
+ copy.textContent='复制选择';
+}
+inputs.forEach(x=>x.addEventListener('change',update));
+all.onclick=()=>{const on=inputs.some(x=>!x.checked);inputs.forEach(x=>x.checked=on);update()};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(line);copy.textContent='已复制'}catch{
+ const range=document.createRange();range.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(range);copy.textContent='请手动复制'
+}};
+const dialog=document.querySelector('dialog');
+document.querySelectorAll('article img').forEach(img=>{
+ img.tabIndex=0;img.setAttribute('role','button');
+ img.onclick=()=>{dialog.querySelector('img').src=img.src;dialog.showModal()};
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+});dialog.onclick=()=>dialog.close();
+</script></body></html>

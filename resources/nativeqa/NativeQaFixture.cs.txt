@@ -1,0 +1,118 @@
+// Use a dedicated WPF test host with an STA Dispatcher and synthetic data.
+// Pass a new unparented control. Never attach it to a Window during the test.
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
+using System.Windows.Media;
+using System.Windows.Threading;
+
+namespace NativeQa
+{
+    public static class NativeQaFixture
+    {
+        private static readonly string[][] Steps = {
+            @@STEPS@@
+        };
+
+        public static async Task RunAsync(FrameworkElement root)
+        {
+            if (root == null || !root.Dispatcher.CheckAccess() ||
+                Thread.CurrentThread.GetApartmentState() != ApartmentState.STA ||
+                !(SynchronizationContext.Current is DispatcherSynchronizationContext))
+                throw new InvalidOperationException("Call from the test host's STA Dispatcher");
+            for (int index = 0; index < Steps.Length; index++)
+            {
+                string[] step = Steps[index];
+                var clock = Stopwatch.StartNew();
+                while (true)
+                {
+                    root.Dispatcher.VerifyAccess();
+                    VerifyDetached(root);
+                    var size = new Size(800, 600);
+                    root.Measure(size);
+                    root.Arrange(new Rect(size));
+                    VerifyDetached(root);
+                    FrameworkElement target = Unique(root, step[0]);
+                    if (Check(target, step[1])) break;
+                    if (clock.ElapsedMilliseconds >= 3000)
+                        throw new InvalidOperationException("Step " + (index + 1) + " timed out (" + step[1] + ")");
+                    await Task.Delay(50);
+                }
+                // UI Automation Invoke providers may enqueue their handler asynchronously.
+                if (step[1] == "activate") await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            }
+            VerifyDetached(root);
+        }
+
+        private static void VerifyDetached(FrameworkElement root)
+        {
+            if (root is Window || root.Parent != null || VisualTreeHelper.GetParent(root) != null ||
+                PresentationSource.FromVisual(root) != null || AutomationProperties.GetAutomationId(root) != "@@ROOT@@")
+                throw new InvalidOperationException("A detached, explicitly identified fixture is required");
+        }
+
+        private static FrameworkElement Unique(FrameworkElement root, string id)
+        {
+            var queue = new Queue<DependencyObject>();
+            queue.Enqueue(root);
+            FrameworkElement match = null;
+            int count = 1;
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+                var control = current as FrameworkElement;
+                if (control != null && AutomationProperties.GetAutomationId(control) == id)
+                {
+                    if (match != null) throw new InvalidOperationException("Ambiguous AutomationId");
+                    match = control;
+                }
+                int children = VisualTreeHelper.GetChildrenCount(current);
+                for (int i = 0; i < children; i++)
+                {
+                    if (++count > 12000) throw new InvalidOperationException("Fixture is too large");
+                    queue.Enqueue(VisualTreeHelper.GetChild(current, i));
+                }
+            }
+            return match;
+        }
+
+        private static bool LaidOut(FrameworkElement target)
+        {
+            if (target.ActualWidth <= 0 || target.ActualHeight <= 0) return false;
+            for (DependencyObject item = target; item != null; item = VisualTreeHelper.GetParent(item))
+            {
+                var visual = item as UIElement;
+                if (visual != null && visual.Visibility != Visibility.Visible) return false;
+            }
+            return true;
+        }
+
+        private static bool Check(FrameworkElement target, string action)
+        {
+            if (action == "absent") return target == null;
+            if (target == null) return false;
+            if (action == "present") return true;
+            if (action == "visible") return LaidOut(target);
+            if (action == "enabled") return target.IsEnabled;
+            if (action == "disabled") return !target.IsEnabled;
+            var peer = UIElementAutomationPeer.CreatePeerForElement(target);
+            if (peer == null) throw new InvalidOperationException("Missing automation peer");
+            var toggle = peer.GetPattern(PatternInterface.Toggle) as IToggleProvider;
+            if (action == "checked") return toggle != null && toggle.ToggleState == ToggleState.On;
+            if (action == "unchecked") return toggle != null && toggle.ToggleState == ToggleState.Off;
+            if (action != "activate") throw new InvalidOperationException("Unexpected assertion");
+            if (!target.IsEnabled || !LaidOut(target)) return false;
+            var invoke = peer.GetPattern(PatternInterface.Invoke) as IInvokeProvider;
+            if (invoke != null) invoke.Invoke();
+            else if (toggle != null) toggle.Toggle();
+            else throw new InvalidOperationException("Missing Invoke or Toggle provider");
+            return true;
+        }
+    }
+}

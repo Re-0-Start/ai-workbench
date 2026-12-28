@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@CODE_HASH@@' blob:; style-src 'sha256-@@STYLE_HASH@@'; img-src data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>三维展台</title>
+<style>@@STYLE@@</style>
+</head>
+<body data-status="opening">
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 36 40" aria-hidden="true"><path d="M1 10 18 0 35 10 18 20Z M1 14 16 23V40L1 31Z M20 23 35 14V21L20 30Z M20 33 35 24V31L20 40Z"/></svg>
+    <div><div class="eyebrow">OBJECT STUDIO</div><h1>三维展台</h1></div>
+  </div>
+  <div class="stats"><span id="count"></span><span id="dims"></span></div>
+</header>
+<main id="stage">
+  <canvas id="model" tabindex="0" aria-label="三维模型。拖动或方向键旋转，滚轮或加减号缩放，空格切换转台"></canvas>
+  <div id="notice" role="status">正在准备展台…</div>
+  <noscript>离线展台需要启用 JavaScript 和 WebGL 2。</noscript>
+</main>
+<footer>
+  <nav aria-label="模型视图">
+    <button id="play" type="button" aria-label="自动旋转" aria-pressed="false" title="自动旋转（空格）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="m8 5 11 7-11 7z"/><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      <span>转台</span>
+    </button>
+    <div class="group" role="group" aria-label="预设镜头">
+      <button id="home" type="button" title="初始镜头（1）" aria-pressed="true">初始</button>
+      <button id="front" type="button" title="正面（2）" aria-pressed="false">正面</button>
+      <button id="side" type="button" title="右侧（3）" aria-pressed="false">右侧</button>
+      <button id="top" type="button" title="顶面（4）" aria-pressed="false">顶面</button>
+    </div>
+    <button id="wire" type="button" aria-label="切换线框" aria-pressed="false" title="线框（W）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M3 7l9 15 9-15L3 7"/></svg>
+      <span>线框</span>
+    </button>
+    <button id="save" type="button" aria-label="保存 PNG 快照" title="保存 PNG 快照">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>快照</span>
+    </button>
+  </nav>
+  <div class="tips">拖动旋转 · 滚轮或双指缩放 · 双击复位</div>
+</footer>
+<pre hidden aria-hidden="true">@@LICENSES@@</pre>
+<script>@@CODE@@</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#081727">
+<title>潮灯航线</title>
+<style>
+  :root{color-scheme:dark;--ink:#edf9f5;--dim:#9eb7c8;--mint:#75f1ce;--amber:#ffc568;--edge:#26455b;
+    --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;--ratio:1.36}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;
+    background:radial-gradient(ellipse at 16% -20%,#154051 0,transparent 52%),
+      radial-gradient(ellipse at 90% 88%,#112b44 0,transparent 47%),#071421}
+  main{width:min(1120px,94%);margin:auto;padding:clamp(16px,4vh,48px) 0 20px}
+  header,.title,.brand,.top,.row,.legend,.footer,.tools,.actions{display:flex;align-items:center}
+  header,.top,.row,.footer{justify-content:space-between;gap:12px}
+  .title,.brand{min-width:0;gap:14px}
+  .logo{width:52px;flex:none;color:var(--mint)}
+  h1,h2,p{margin:0}
+  h1{font-size:clamp(22px,3vw,32px);line-height:1.3;letter-spacing:.055em;
+    max-width:min(56vw,580px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  small,.micro{display:block;font:600 11px/1.5 var(--mono);color:var(--dim);letter-spacing:.16em}
+  .tag{color:var(--mint)}
+  button{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #345267;border-radius:12px;
+    background:#153148;min-height:42px;padding:8px 13px;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .16s,border-color .16s,transform .1s;touch-action:manipulation;user-select:none}
+  button:hover:not(:disabled){background:#1d425d;border-color:#6e9fb0}
+  button:focus-visible,canvas:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+  button:active:not(:disabled),button.pressed{transform:translateY(2px);background:#28596f}
+  button:disabled{opacity:.44;cursor:default}
+  button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  kbd{font:11px var(--mono);background:#091e31;color:#b0c7d1;border:1px solid #305065;
+    border-radius:5px;min-width:20px;padding:2px 4px;text-align:center}
+  .tools{gap:12px}
+  .tools button{background:#0d2335;color:#c4deea}
+  #sound[aria-pressed=true]{color:var(--mint)}
+  .body{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:20px;margin-top:24px;align-items:stretch}
+  .panel{background:linear-gradient(145deg,#112e43e6,#0c2033f5);
+    border:1px solid var(--edge);border-radius:22px;box-shadow:0 20px 48px #02080e36}
+  .chart{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+  .top{padding:0 3px;color:var(--dim);font-size:13px}
+  .online{display:inline-flex;align-items:center;gap:7px}
+  .online::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #60f9cc88}
+  .stage{position:relative;display:grid;place-items:center;min-height:224px;
+    background:radial-gradient(#1d3853 1px,transparent 1px) 0 0/16px 16px,#091b2e;
+    overflow:hidden;border-radius:14px;flex:1;border:1px solid #28516a}
+  canvas{display:block;image-rendering:pixelated;touch-action:none;width:100%;height:auto;
+    max-width:calc(max(360px, 100vh - 264px) * var(--ratio));outline:none}
+  .legend{justify-content:center;gap:clamp(14px,4vw,40px);color:#b5ccda;font-size:13px}
+  .legend span{display:flex;align-items:center;gap:9px}
+  .gem,.gate,.drone{width:12px;height:12px;display:inline-block;flex:none}
+  .gem{transform:rotate(45deg);background:var(--amber);border:2px solid #ffe1a1;border-radius:2px}
+  .gate{border-radius:50%;border:2px solid var(--mint);box-shadow:0 0 9px #7ff5d345}
+  .drone{background:var(--mint);border-radius:5px;box-shadow:0 -3px var(--amber);position:relative}
+  .drone::after{content:"";position:absolute;inset:3px 2px 4px;background:#142238;border-radius:2px}
+  aside{display:flex;flex-direction:column;padding:23px;gap:20px}
+  .meter{display:flex;flex-direction:column;gap:14px}
+  .counter{display:flex;justify-content:space-between;align-items:baseline}
+  .counter strong{font:600 34px/1.1 var(--mono);color:var(--mint);letter-spacing:-.035em}
+  .counter em{font:14px var(--mono);color:var(--dim);font-style:normal}
+  .fuel{height:7px;background:#061421;border-radius:10px;margin-top:10px;overflow:hidden}
+  .fuel i{display:block;height:100%;width:100%;border-radius:10px;background:var(--mint);transition:width .2s}
+  .low strong{color:#ff9972}
+  .low .fuel i{background:#ff9972}
+  .count{font:600 18px var(--mono);color:var(--amber)}
+  .dial{border-bottom:1px solid #254358;padding-bottom:17px}
+  .minor{font-size:13px;color:var(--dim)}
+  .guide{background:#081b2dc9;border:1px solid #274459;padding:13px;border-radius:13px;line-height:1.65;font-size:14px}
+  .guide p{min-height:46px}
+  #hint{color:var(--mint);background:transparent;border-color:#28505f;width:100%;margin-top:11px;
+    font-size:13px;min-height:36px;padding:5px 8px}
+  #hint:hover:not(:disabled){background:#163b4a}
+  .controller{display:flex;flex-direction:column;gap:18px;margin-top:auto}
+  .dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,46px);
+    place-content:center;gap:6px}
+  .dpad button{padding:0;box-shadow:0 3px #071829}
+  .dpad svg{stroke-width:2.1;width:23px;height:23px}
+  #keyU{grid-column:2} #keyL{grid-column:1}
+  #keyL svg{transform:rotate(-90deg)} #keyD svg{transform:rotate(180deg)} #keyR svg{transform:rotate(90deg)}
+  .actions{gap:9px}
+  .actions button{font-size:14px;flex:1;padding:8px}
+  .footer{margin:17px 4px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+  .footer .micro{font-size:10px}
+  .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#031020b8;backdrop-filter:blur(3px)}
+  .finish{display:grid;gap:13px;padding:18px;text-align:center}
+  h2{font-size:clamp(22px,4vw,34px)}
+  .finish p{color:#bfd4df}
+  .finish .actions{max-width:320px;width:100%;margin:auto}
+  #again{background:var(--mint);border-color:transparent;color:#06262e;font-weight:700}
+  #again:hover{background:#a1ffe1}
+  .mobile{display:none}
+  @media(max-width:850px){
+    main{max-width:660px;padding:16px 0 10px}
+    .body{grid-template-columns:1fr;gap:12px;margin-top:14px}
+    .chart{padding:10px;gap:9px}
+    canvas{max-width:calc(max(224px, 100vh - 455px) * var(--ratio))}
+    .legend{font-size:12px;gap:20px}
+    .panel{border-radius:17px}
+    .logo{width:42px}
+    .title{gap:10px}
+    aside{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px;gap:14px}
+    .meter{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:18px}
+    .counter strong{font-size:24px}
+    .fuel{margin-top:5px;height:5px}
+    .dial{border:0;padding:0}
+    .guide{display:flex;flex-direction:column;justify-content:center;padding:10px}
+    .guide p{font-size:13px}
+    .controller{gap:11px}
+    .dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px)}
+    .footer{margin:10px 0;font-size:12px;justify-content:center}
+    .mobile{display:inline}
+    .desktop,.footer .micro,kbd{display:none}
+  }
+  @media(max-width:400px){
+    .title small,.tools span{display:none}
+    .meter{grid-template-columns:1.45fr 1fr;font-size:13px;gap:15px}
+    .guide{padding:8px}
+    .count{font-size:16px}
+    aside{padding:10px;gap:10px}
+    .dpad{grid-template-columns:repeat(3,43px);gap:5px}
+    .legend{gap:14px}
+    .legend span{gap:6px}
+    .actions button{font-size:13px;padding:7px 5px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <svg class="logo" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="47 7 59 38" transform="rotate(38 28 28)"/>
+        <path d="M28 8 41 31 28 26 15 31Z" fill="currentColor"/>
+        <path d="m28 8 0 18 13 5Z" fill="#359d9b"/>
+        <path d="M11 36Q17 33 23 36T35 36T47 36M17 42Q22 40 27 42T39 42" fill="none" stroke="#aacddd" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="45" cy="12" r="4" fill="#ffc568"/>
+      </svg>
+      <div><small class="tag">TIDELIGHT &nbsp; / &nbsp; SIGNAL RUN</small><h1 id="title">潮灯航线</h1></div>
+    </div>
+    <div class="tools">
+      <button id="sound" aria-label="切换音效" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path id="muted" d="m16 9 6 6m0-6-6 6"/></svg><span id="soundText">音效关</span>
+      </button>
+    </div>
+  </header>
+  <div class="body">
+    <section class="panel chart" aria-label="航线图">
+      <div class="top">
+        <span class="online">浅海航区</span>
+        <span id="dimensions" class="micro"></span>
+      </div>
+      <div class="stage">
+        <canvas id="chart" tabindex="0" aria-label="航线图，使用方向键或下方按钮移动，收集所有金色信标后抵达绿色出口。"></canvas>
+        <div id="overlay" class="overlay" hidden>
+          <div class="finish" role="status">
+            <small id="signal" class="tag"></small>
+            <h2 id="finishTitle"></h2>
+            <p id="finishInfo"></p>
+            <div class="actions">
+              <button id="back">撤回一步</button>
+              <button id="again">重新启航</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="drone"></i>潜航器</span>
+        <span><i class="gem"></i>信标</span>
+        <span><i class="gate"></i>出口</span>
+      </div>
+    </section>
+    <aside class="panel" aria-label="航行控制">
+      <div class="meter">
+        <div id="charge">
+          <div class="counter"><span>剩余步数</span><div><strong id="remaining"></strong><em id="budget"></em></div></div>
+          <div class="fuel"><i id="bar"></i></div>
+        </div>
+        <div class="row dial"><span>点亮信标</span><span class="count" id="collected"></span></div>
+        <div class="row minor desktop"><span>最短航程</span><span id="best"></span></div>
+      </div>
+      <div class="guide">
+        <p aria-live="polite" id="message">正在准备航线图…</p>
+        <button id="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6 6.6 2.4-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z"/></svg>
+          提示方向 <kbd>H</kbd>
+        </button>
+      </div>
+      <div class="controller">
+        <div class="dpad" role="group" aria-label="移动方向">
+          <button id="keyU" aria-label="向上"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+          <button id="keyL" aria-label="向左"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+          <button id="keyD" aria-label="向下"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+          <button id="keyR" aria-label="向右"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
+        </div>
+        <div class="actions">
+          <button id="undo">撤回 <kbd>Z</kbd></button>
+          <button id="reset">重来 <kbd>R</kbd></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="footer">
+    <p class="desktop">用方向键或 WASD 移动。碰到礁石不消耗步数，撤回可恢复步数。</p>
+    <p class="mobile">轻扫地图或使用方向按钮移动，碰到礁石不消耗步数。</p>
+    <span class="micro">TIDELIGHT &nbsp; / &nbsp; OFFLINE</span>
+  </div>
+  <noscript>此离线小游戏需要启用 JavaScript。</noscript>
+</main>
+<script type="application/json" id="course">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

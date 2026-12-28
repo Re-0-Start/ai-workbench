@@ -1,0 +1,152 @@
+{
+  "workbench": {
+    "queries": ["flower.paint", "visual.resize"],
+    "zh": {
+      "title": "从需求到可复用交付",
+      "example": "生成一朵水彩花，同时交付原图和宽 320 像素的缩略图。",
+      "method": "从交付物倒推最少步骤。先用一个输入验证格式，再把上一步返回的真实路径传给下一步。保留原件，记录关键参数，失败时从最后一个可用结果继续。",
+      "criteria": ["每项需求都有交付物或具体缺口。", "记录了可复用的步骤、参数与产物位置。", "重新打开产物，按要求核对格式、数量或尺寸。"]
+    },
+    "en": {
+      "title": "Deliver a repeatable workflow",
+      "example": "Create a watercolor flower and deliver the original plus a 320-pixel-wide thumbnail.",
+      "method": "Work back from the deliverables. Try one input first and pass real output paths between steps. Keep originals and key parameters. Resume from the last useful result on failure.",
+      "criteria": ["Each request has a deliverable or a specific gap.", "Reusable steps, settings and artifact locations are recorded.", "Reopen outputs and verify the requested format, count or size."]
+    }
+  },
+  "research": {
+    "queries": ["search.local", "search.scholar", "search.web"],
+    "zh": {
+      "title": "查证与带出处的简报",
+      "example": "基于给定的两篇论文，比较数据集与评价指标，标出不能直接比较的结果。",
+      "method": "拆成可查证的问题。优先核对原始资料与发布日期，分清事件发生日。逐条记录结论和对应页码或链接。只看到摘要时限定结论范围，保留反例。",
+      "criteria": ["关键结论各有可定位的原始依据。", "日期、样本和比较口径一致或差异已解释。", "区分观察、推断和缺证，交代相反证据。"]
+    },
+    "en": {
+      "title": "Evidence-backed research brief",
+      "example": "Compare datasets and metrics in two supplied papers. Flag results that cannot be compared directly.",
+      "method": "Frame checkable questions. Prefer primary sources. Separate publication and event dates. Pair claims with pages or links. Limit abstract-only findings to what the abstract supports and include counterexamples.",
+      "criteria": ["Each key claim has a traceable source.", "Dates, samples and denominators align or differences are explained.", "Observations, inferences, gaps and contrary findings are distinguished."]
+    }
+  },
+  "data": {
+    "queries": ["table.profile", "table.clean", "table.aggregate", "excel.extract"],
+    "zh": {
+      "title": "表格清洗与对账",
+      "example": "按订单号去重并按月汇总金额，保留前导零，给出被排除行数和原因。",
+      "method": "先确认粒度、主键、单位和空值规则。记录原始行数及总额，在副本上变换。抽查重复键、边界日期和空值，列出被排除的行数与原因。",
+      "criteria": ["标识符、单位与日期口径得到保留。", "输入、输出、排除行数和关键合计可对账。", "抽样复算覆盖正常记录和异常记录。"]
+    },
+    "en": {
+      "title": "Clean and reconcile tabular data",
+      "example": "Deduplicate by order ID, retain leading zeros, total by month and report excluded counts and reasons.",
+      "method": "Confirm row grain, keys, units and null policy. Record starting counts and totals. Transform a copy. Check duplicate keys, date boundaries and missing values. Account for excluded rows.",
+      "criteria": ["IDs, units and date conventions are preserved.", "Counts, exclusions and key totals reconcile.", "Sample recalculation covers both normal and exceptional records."]
+    }
+  },
+  "software": {
+    "queries": ["webqa.static", "webqa.browser", "appqa.test_report"],
+    "zh": {
+      "title": "修复代码与回归验收",
+      "example": "修复表单第二次提交重复新增的问题，并覆盖正常提交、重复点击和失败重试。",
+      "method": "先复现最小失败输入，记录期望与实际。定位根因，补回归用例，沿用项目约定修改最小范围。复跑失败项与相邻路径，区分静态检查与实际运行。",
+      "criteria": ["能指出原问题的触发条件和可观察现象。", "变更对应根因并保留无关行为。", "记录修复前后及边界用例的实际结果和未测项。"]
+    },
+    "en": {
+      "title": "Repair code and verify regressions",
+      "example": "Fix duplicate form submissions and cover normal submit, double click and retry after failure.",
+      "method": "Reproduce the smallest failing case. Compare expected and actual behavior. Locate the cause and add a regression case. Make a focused change using project conventions. Rerun adjacent paths and separate static checks from execution.",
+      "criteria": ["The trigger and observable failure are reproducible.", "The change addresses the cause and preserves unrelated behavior.", "Before, after and boundary results plus untested cases are recorded."]
+    }
+  },
+  "image": {
+    "queries": ["visual.resize", "visual.palette", "visual.compare", "flower.vector"],
+    "zh": {
+      "title": "图像创作与修图",
+      "example": "为给定透明标志生成两种尺寸的 PNG，保留边缘细节并核对透明通道。",
+      "method": "确认素材授权、主体、用途、画幅和不可改区域。先做一个样张，检查构图、色调、文字和边缘。按最终展示尺寸复看，保留可编辑源和导出参数。",
+      "criteria": ["主体、构图与指定保留区域符合要求。", "成品尺寸、比例、格式与透明度已实测。", "检查缩放后的边缘、文字可读性与可见瑕疵。"]
+    },
+    "en": {
+      "title": "Create or retouch an image",
+      "example": "Export a transparent logo at two PNG sizes and verify clean edges and the alpha channel.",
+      "method": "Confirm rights, subject, use, framing and protected regions. Inspect one proof for composition, tone, lettering and edges. Check again at display size. Keep editable sources and export settings.",
+      "criteria": ["Subject, framing and preserved regions match the request.", "Dimensions, aspect, format and transparency are measured.", "Edges, legibility and visible artifacts are checked after scaling."]
+    }
+  },
+  "video": {
+    "queries": ["video.inspect", "video.trim", "video.reframe", "video.contact_sheet"],
+    "zh": {
+      "title": "视频剪辑与成片复检",
+      "example": "从横屏素材剪出 12 秒竖版预览，保留人物头部、字幕和原声。",
+      "method": "先探测轨道、时长、帧率与方向。按源时间码规划取舍，检查竖裁安全区、剪点和音画同步。导出后重新探测，抽看首尾帧与转场附近。",
+      "criteria": ["记录源片段的起止时间和输出时长。", "核实成片画幅、轨道、帧率与可解码性。", "剪点、构图与音画同步有实测说明或待检标记。"]
+    },
+    "en": {
+      "title": "Edit video and inspect the export",
+      "example": "Cut a 12-second vertical preview from landscape footage while preserving faces, captions and audio.",
+      "method": "Inspect tracks, duration, frame rate and orientation. Map cuts to source timecodes. Check crop safety, edits and sync. Probe the export again and sample first, last and transition frames.",
+      "criteria": ["Source ranges and output duration are recorded.", "Export shape, tracks, frame rate and decodability are checked.", "Cuts, framing and sync have observations or explicit review gaps."]
+    }
+  },
+  "audio": {
+    "queries": ["sound.analyze", "sound.dialogue", "sound.duck", "sound.normalize"],
+    "zh": {
+      "title": "对白与混音",
+      "example": "让旁白出现时背景音乐自动降低，交付前后响度对照并标记需要试听的位置。",
+      "method": "记录源采样率、声道、峰值和响度。按用途设定目标，以含语音与停顿的短片段试调，分别检查削波、抽吸与尾音，再处理全段。区分测量和试听。",
+      "criteria": ["记录处理前后同口径的峰值与响度。", "复查导出时长、声道和目标格式。", "列出试听位置与真实听感，未试听处明确标记。"]
+    },
+    "en": {
+      "title": "Dialogue and mix",
+      "example": "Duck music beneath narration, compare loudness before and after, and flag timestamps for listening.",
+      "method": "Measure source rate, channels, peaks and loudness. Choose targets for the destination. Test a segment with speech and pauses for clipping, pumping and cut tails. Separate measurements from listening.",
+      "criteria": ["Comparable peak and loudness measurements are recorded.", "Export duration, channels and target format are checked.", "Listening points and actual observations are separated from unheard portions."]
+    }
+  },
+  "design": {
+    "queries": ["cad.panel", "cad.stl_inspect", "cad.dxf_inspect", "blender.render"],
+    "zh": {
+      "title": "三维建模与几何核对",
+      "example": "为桌面收纳盒制作盖板草图，标注外形尺寸和孔距，交付离线预览。",
+      "method": "先固定单位、原点、轴向和关键尺寸，区分用户要求和暂定值。保留参数源，离线检查轮廓、网格与比例。用正交视图或测量表交付，禁止连接设备。",
+      "criteria": ["单位、轴向和关键尺寸可追溯。", "导出件重新读取，记录包围盒或轮廓检查。", "区分预览、几何验证和未验证的制造条件。"]
+    },
+    "en": {
+      "title": "Model and check geometry",
+      "example": "Draft a desk organizer lid with outer dimensions, hole spacing and an offline preview.",
+      "method": "Set units, origin, axes and critical dimensions. Distinguish requirements from assumed values. Keep the parametric source. Check contours, mesh and scale offline. Supply orthographic views or measurements. Keep equipment disconnected.",
+      "criteria": ["Units, axes and key dimensions are traceable.", "Reopened exports have bounding box or contour checks.", "Preview, geometry checks and unverified manufacturing conditions are distinguished."]
+    }
+  },
+  "game": {
+    "queries": ["game.level_generate", "game.level_check", "game.sprite_preview", "game.export_web"],
+    "zh": {
+      "title": "原创小游戏与互动验证",
+      "example": "做一个原创小岛寻路小游戏，支持键盘和触屏，确保从出生点能够到达出口。",
+      "method": "定义一轮游戏的输入、反馈、目标和重开条件。选用原创或获授权素材，固定随机种子重放。先验关卡可达性，再按目标设备测试操作、胜负与重开。",
+      "criteria": ["核心交互有可运行入口和明确反馈。", "记录随机种子或稳定复现路径，目标可达。", "对操作、终局和重开分别列出实测结果与空白。"]
+    },
+    "en": {
+      "title": "Original game and interaction checks",
+      "example": "Build an original island maze with keyboard and touch controls and a reachable exit.",
+      "method": "Define controls, feedback, goal and restart for one round. Use original or licensed assets and a replayable seed. Verify reachability, then test controls, end states and restart on target devices.",
+      "criteria": ["The core loop has a runnable entry and clear feedback.", "A seed or stable replay path demonstrates reachability.", "Controls, end states and restart each have test results or gaps."]
+    }
+  },
+  "review": {
+    "queries": ["defense.checksum", "defense.sbom", "defense.licenses", "appqa.readiness"],
+    "zh": {
+      "title": "交付前的只读审查",
+      "example": "离线核对发布包文件清单、校验值与许可记录，提出需人工复核的差异。",
+      "method": "只读核对给定版本和范围。比对清单、摘要和声明，按影响排序。逐条引用相对位置与可复核依据，区分确认差异和缺失信息。不要启动被审文件。",
+      "criteria": ["版本、对象和未覆盖范围明确。", "每条发现有定位、影响和可重复的核查方法。", "区分已验证、待复核和需要授权的后续动作。"]
+    },
+    "en": {
+      "title": "Read-only release review",
+      "example": "Compare a release inventory, checksums and license records offline and flag discrepancies for human review.",
+      "method": "Check the supplied version and scope read-only. Compare inventories, digests and declarations. Rank findings by impact and cite relative locations. Separate confirmed differences from missing records. Never launch reviewed files.",
+      "criteria": ["Version, objects and exclusions are explicit.", "Each finding has a location, impact and repeatable check.", "Verified facts, review items and actions requiring permission are separate."]
+    }
+  }
+}

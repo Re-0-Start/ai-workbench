@@ -1,0 +1,111 @@
+// Review all handlers first. Use synthetic data in a dedicated Android emulator.
+// Only the explicitly named debug app and its single Activity are supported.
+package dev.aiwb.nativeqa;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Checkable;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import java.util.ArrayDeque;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+@RunWith(AndroidJUnit4.class)
+public final class NativeQaTest {
+    private static final String APP = "@@PACKAGE@@";
+    private static final String ACTIVITY = "@@ACTIVITY@@";
+    private static final String[][] STEPS = {
+        @@STEPS@@
+    };
+
+    @Test(timeout = 120000)
+    public void recordedContract() throws InterruptedException {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        boolean emulator = "ranchu".equals(Build.HARDWARE) || "goldfish".equals(Build.HARDWARE);
+        boolean debug = (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        String consent = InstrumentationRegistry.getArguments().getString("nativeqaDedicated");
+        if (!"true".equals(consent) || !emulator || !debug || !APP.equals(context.getPackageName())) {
+            throw new AssertionError("Dedicated emulator, explicit opt-in and exact debug target required");
+        }
+        Intent intent = new Intent().setClassName(context, ACTIVITY).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try (ActivityScenario<Activity> scenario = ActivityScenario.launch(intent)) {
+            for (int index = 0; index < STEPS.length; index++) {
+                String[] step = STEPS[index];
+                int id = context.getResources().getIdentifier(step[0], "id", APP);
+                if (id == 0 || !APP.equals(context.getResources().getResourcePackageName(id))) {
+                    throw new AssertionError("Unknown local view ID at step " + (index + 1));
+                }
+                long deadline = SystemClock.elapsedRealtime() + 3000;
+                boolean[] passed = {false};
+                do {
+                    scenario.onActivity(activity -> {
+                        if (!APP.equals(activity.getPackageName()) || !ACTIVITY.equals(activity.getClass().getName())) {
+                            throw new AssertionError("Unexpected Activity");
+                        }
+                        View root = activity.getWindow().getDecorView();
+                        passed[0] = check(unique(root, id), step[1]);
+                    });
+                    if (passed[0]) break;
+                    Thread.sleep(50);
+                } while (SystemClock.elapsedRealtime() < deadline);
+                if (!passed[0]) {
+                    throw new AssertionError("Step " + (index + 1) + " timed out (" + step[1] + ")");
+                }
+            }
+        }
+    }
+
+    private static View unique(View root, int id) {
+        ArrayDeque<View> queue = new ArrayDeque<>();
+        queue.add(root);
+        View match = null;
+        int count = 1;
+        while (!queue.isEmpty()) {
+            View view = queue.remove();
+            if (view.getId() == id) {
+                if (match != null) throw new AssertionError("Ambiguous resource ID");
+                match = view;
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup group = (ViewGroup) view;
+                for (int i = 0; i < group.getChildCount(); i++) {
+                    if (++count > 12000) throw new AssertionError("Fixture is too large");
+                    queue.add(group.getChildAt(i));
+                }
+            }
+        }
+        return match;
+    }
+
+    private static boolean check(View view, String action) {
+        if ("absent".equals(action)) return view == null;
+        if (view == null) return false;
+        switch (action) {
+            case "present": return true;
+            case "visible": return view.isShown() && view.getGlobalVisibleRect(new Rect());
+            case "enabled": return view.isEnabled();
+            case "disabled": return !view.isEnabled();
+            case "checked":
+            case "unchecked":
+                return view instanceof Checkable && ((Checkable) view).isChecked() == "checked".equals(action);
+            case "activate":
+                if (!view.isEnabled() || !view.isClickable() || !check(view, "visible")) return false;
+                // No injected pointer event. Dispatch at most once, then check the next state.
+                boolean wasChecked = view instanceof Checkable && ((Checkable) view).isChecked();
+                if (!view.performClick() && !(view instanceof Checkable && wasChecked != ((Checkable) view).isChecked())) {
+                    throw new AssertionError("No click handler or toggle transition");
+                }
+                return true;
+            default: throw new AssertionError("Unexpected assertion");
+        }
+    }
+}
