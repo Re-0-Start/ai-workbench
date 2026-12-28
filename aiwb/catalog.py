@@ -106,11 +106,63 @@ def workbench_root():
 
 @lru_cache(maxsize=1)
 def tools():
-    wb = workbench_root()
+    # A marker locates SDKs, but only the installation layout can supply Apps.
+    def ordinary(path, kind):
+        info = path.lstat()
+        unsafe = stat.FILE_ATTRIBUTE_REPARSE_POINT | stat.FILE_ATTRIBUTE_OFFLINE
+        return kind(info.st_mode) and not (info.st_file_attributes & unsafe)
+
+    def local_desktop_app(path):
+        try:
+            for parent in reversed(path.parents):
+                if not ordinary(parent, stat.S_ISDIR):
+                    return None
+            if ordinary(path, stat.S_ISREG):
+                resolved = path.resolve(strict=True)
+                if resolved == path and resolved.is_relative_to(wb / "Apps" / "Desktop"):
+                    return resolved
+        except (OSError, RuntimeError, ValueError):
+            pass
+        return None
+
+    if os.name == "nt":
+        import stat
+
+        # Check the drive and each ancestor before even looking for a marker.
+        if (not ROOT.is_absolute() or not re.fullmatch(r"[A-Za-z]:", ROOT.drive)
+                or ".." in ROOT.parts):
+            return {}
+        try:
+            from ctypes import windll
+            if windll.kernel32.GetDriveTypeW(ROOT.anchor) not in (2, 3, 6):
+                return {}
+            for part in (*reversed(ROOT.parents), ROOT):
+                if not ordinary(part, stat.S_ISDIR):
+                    return {}
+        except (OSError, ImportError, AttributeError):
+            return {}
+
+        wb = ROOT
+        installed = False
+        # A shallow checkout can still use explicit tools and PATH, but not a drive-root marker.
+        marker_parents = ROOT.parents[:-1] if len(ROOT.parents) > 2 else ()
+        for parent in marker_parents:
+            try:
+                if ordinary(parent / ".ai_workbench_root", stat.S_ISREG):
+                    wb = parent
+                    installed = ROOT == wb / ".ai-workbench" / "capsule"
+                    break
+            except FileNotFoundError:
+                continue
+            except OSError:
+                break
+    else:
+        wb = workbench_root()
     local = wb / "工具 Tools"
     pf = Path(os.environ.get("ProgramFiles", "C:/Program Files"))
     pf32 = Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)"))
     candidates = {k: [] for k in EXECUTABLES}
+    portable = {}
     if os.name == "nt":
         candidates["ffmpeg"] += sorted(
             (ROOT / "vendor/imageio_ffmpeg/binaries").glob("ffmpeg-*.exe"), reverse=True
@@ -137,6 +189,11 @@ def tools():
         candidates["flutter"] += [local / "Flutter/flutter/bin/flutter.bat"]
         candidates["java"] += sorted((pf / "Microsoft").glob("jdk-*/bin/java.exe"), reverse=True)
         candidates["git"] += [pf / "Git/cmd/git.exe"]
+        if installed:
+            for key, (_, suffix) in EXECUTABLES.items():
+                if suffix:
+                    portable[key] = wb / "Apps" / "Desktop" / suffix
+                    candidates[key].append(portable[key])
     # Config is local to the installation, never read a config from an input project.
     overrides = ROOT / "config.local.json"
     cfg = read_json(overrides).get("tools", {}) if overrides.is_file() else {}
@@ -164,7 +221,12 @@ def tools():
                 for suffix in [".exe"] if os.name == "nt" else [""]:
                     candidates[name].append(Path(folder) / (exe + suffix))
         for path in candidates[name]:
-            if path.is_file() and (os.name == "nt" or os.access(path, os.X_OK)):
+            if path is portable.get(name):
+                resolved = local_desktop_app(path)
+                if resolved is not None:
+                    found[name] = resolved
+                    break
+            elif path.is_file() and (os.name == "nt" or os.access(path, os.X_OK)):
                 found[name] = path.resolve()
                 break
     return found
