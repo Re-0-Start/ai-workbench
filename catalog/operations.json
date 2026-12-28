@@ -1,5 +1,5 @@
 {
-  "count": 189,
+  "count": 200,
   "encoding": "UTF-8",
   "registry": {
     "androidlab.prepare": {
@@ -1953,6 +1953,135 @@
         "TSV"
       ]
     },
+    "barcode.create": {
+      "documentation": "docs/textdata.md",
+      "engine": "python-barcode + Pillow + ZXing-C++",
+      "example": {
+        "format": "ean13",
+        "text": "400638133393"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "EAN-8 输入 7 或 8 位，EAN-13 输入 12 或 13 位，Code 128 使用可打印 ASCII"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "ean8",
+              "ean13",
+              "code128"
+            ],
+            "default": "code128"
+          },
+          "scale": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 6,
+            "default": 3,
+            "description": "最窄条纹的像素宽度"
+          },
+          "label": {
+            "type": "boolean",
+            "default": true,
+            "description": "在条纹下方标注完整内容"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "name": "barcode.create",
+      "outputs": [
+        "image",
+        "format",
+        "text",
+        "width",
+        "height",
+        "verified"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "条码符合选定码制且回读一致",
+        "improve": "按码制核对字符、位数、校验位和留白",
+        "check": "独立解码成品，逐位核对内容与码制",
+        "risks": [],
+        "human": false
+      },
+      "requires": [
+        "py:barcode",
+        "py:PIL",
+        "py:zxingcpp"
+      ],
+      "scope": [],
+      "summary": "生成并回读商品条码或库存标签 / EAN-8, EAN-13 and Code 128 barcode PNG",
+      "tags": [
+        "生成条形码",
+        "EAN13",
+        "EAN8",
+        "Code128",
+        "校验位",
+        "标签"
+      ]
+    },
+    "barcode.decode": {
+      "documentation": "docs/textdata.md",
+      "engine": "ZXing-C++ + Pillow",
+      "example": {
+        "src": "labels.png"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "单帧 PNG、JPEG、WebP 或 BMP 图片"
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "additionalProperties": false
+      },
+      "name": "barcode.decode",
+      "outputs": [
+        "report",
+        "codes",
+        "count",
+        "width",
+        "height"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "可读条码的内容、码制和数量可核查",
+        "improve": "保留完整静区和原始分辨率，校正明显倾斜",
+        "check": "对照画面逐个复扫，核查漏码、重复和字符",
+        "risks": [],
+        "human": true
+      },
+      "requires": [
+        "py:PIL",
+        "py:zxingcpp"
+      ],
+      "scope": [],
+      "summary": "读取图中多个二维码与条形码 / decode QR, EAN and Code 128 with positions",
+      "tags": [
+        "扫码",
+        "识别二维码",
+        "条码识别",
+        "扫描条形码",
+        "解码",
+        "EAN",
+        "Code128",
+        "QR"
+      ]
+    },
     "blender.convert": {
       "documentation": "docs/blender.md",
       "engine": "Blender",
@@ -3240,6 +3369,192 @@
         "参数对比",
         "CFG",
         "ComfyUI"
+      ]
+    },
+    "css.palette": {
+      "documentation": "docs/textdata.md",
+      "engine": "tinycss2 + Pillow",
+      "example": {
+        "src": "theme.css"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "UTF-8 的 .css 文件，最多 256 KiB"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 128,
+            "default": 32,
+            "description": "色卡收录的高频颜色数，JSON 报告保留所有识别结果"
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "additionalProperties": false
+      },
+      "name": "css.palette",
+      "outputs": [
+        "report",
+        "image",
+        "colors",
+        "total",
+        "parse_errors"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "色板与已解析的样式声明对应",
+        "improve": "明确取色范围和颜色上限，区分声明与最终渲染",
+        "check": "回查原始声明、颜色总数和解析错误，核对色卡",
+        "risks": [],
+        "human": true
+      },
+      "requires": [
+        "py:tinycss2",
+        "py:PIL"
+      ],
+      "scope": [],
+      "summary": "从 CSS 声明提取并汇总色板 / extract CSS color palette and swatch sheet",
+      "tags": [
+        "CSS 提取颜色",
+        "配色",
+        "色板",
+        "样式表",
+        "调色板",
+        "颜色统计",
+        "swatches"
+      ]
+    },
+    "data.convert": {
+      "documentation": "docs/textdata.md",
+      "engine": "PyYAML SafeLoader + json",
+      "example": {
+        "src": "items.yaml",
+        "to": "json"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "本地 UTF-8 的 .json、.yaml 或 .yml 文件，最多 1 MiB"
+          },
+          "to": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "json",
+              "yaml"
+            ],
+            "default": "auto",
+            "description": "auto 将 JSON 转为 YAML，将 YAML 转为 JSON"
+          },
+          "sort_keys": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "additionalProperties": false
+      },
+      "name": "data.convert",
+      "outputs": [
+        "data",
+        "format",
+        "nodes"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "结构化数据转换保留键、类型和层级",
+        "improve": "确认目标格式可表示原值，识别易混淆的字符串",
+        "check": "回读并递归比对键、数组顺序、节点类型和值",
+        "risks": [],
+        "human": false
+      },
+      "requires": [
+        "py:yaml"
+      ],
+      "scope": [],
+      "summary": "JSON 与 YAML 互转、缩进与键排序 / convert or format JSON and YAML",
+      "tags": [
+        "YAML 转 JSON",
+        "JSON 转 YAML",
+        "YML",
+        "格式化",
+        "配置文件",
+        "排序"
+      ]
+    },
+    "data.validate": {
+      "documentation": "docs/textdata.md",
+      "engine": "jsonschema Draft 2020-12 + PyYAML",
+      "example": {
+        "src": "items.yaml",
+        "schema": "items.schema.json"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "本地 UTF-8 的 .json、.yaml 或 .yml 文件，最多 1 MiB"
+          },
+          "schema": {
+            "type": "string",
+            "format": "file",
+            "description": "本地 .json 规则，最多 64 KiB，无引用、正则或外部模式"
+          },
+          "max_errors": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "src",
+          "schema"
+        ],
+        "additionalProperties": false
+      },
+      "name": "data.validate",
+      "outputs": [
+        "report",
+        "valid",
+        "errors",
+        "truncated"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "按支持的规则定位字段错误并标明截断",
+        "improve": "核对规则子集和必填字段，准备正反样例",
+        "check": "用已知样例核对错误路径、有效标记和截断状态",
+        "risks": [],
+        "human": false
+      },
+      "requires": [
+        "py:yaml",
+        "py:jsonschema",
+        "py:referencing"
+      ],
+      "scope": [],
+      "summary": "按本地 JSON Schema 子集检查 JSON 或 YAML / validate data with offline schema",
+      "tags": [
+        "校验",
+        "JSON Schema",
+        "字段检查",
+        "配置检查",
+        "YAML",
+        "JSON"
       ]
     },
     "defense.binary_info": {
@@ -5313,6 +5628,67 @@
         "botanical"
       ]
     },
+    "font.coverage": {
+      "documentation": "docs/textdata.md",
+      "engine": "fontTools",
+      "example": {
+        "src": "poster.ttf",
+        "text": "春日集市 · Spring 2026"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "单个未压缩的 TTF 或 OTF 文件，最多 32 MiB"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "description": "按原文 Unicode 码位逐个检查，跳过空白、控制符及变体选择符"
+          }
+        },
+        "required": [
+          "src",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "name": "font.coverage",
+      "outputs": [
+        "report",
+        "checked",
+        "covered",
+        "missing"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "缺字清单对应目标文案的实际字符",
+        "improve": "选准字体文件，纳入标点、数字和生僻字",
+        "check": "按字符映射逐项核查缺字与覆盖计数",
+        "risks": [
+          "字形映射齐全时仍可能存在连字和排版问题"
+        ],
+        "human": false
+      },
+      "requires": [
+        "py:fontTools"
+      ],
+      "scope": [],
+      "summary": "检查字体能否覆盖指定文案，列出缺字 / audit Unicode font coverage",
+      "tags": [
+        "字体缺字",
+        "方框字",
+        "字库检查",
+        "字体覆盖",
+        "中文字体",
+        "TTF",
+        "OTF",
+        "cmap"
+      ]
+    },
     "freecad.angle_support": {
       "documentation": "docs/freecad.md",
       "engine": "FreeCAD / Part + Open CASCADE",
@@ -6909,6 +7285,53 @@
         "autotiling"
       ]
     },
+    "html.text": {
+      "documentation": "docs/textdata.md",
+      "engine": "Beautiful Soup + html.parser",
+      "example": {
+        "src": "article.html"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "UTF-8 的 HTML 或 HTM 文件，最多 512 KiB"
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "additionalProperties": false
+      },
+      "name": "html.text",
+      "outputs": [
+        "text",
+        "characters",
+        "title"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "本地页面正文、标题和表格文本可读",
+        "improve": "确认内容位于静态标记中，识别正文边界",
+        "check": "与源页面对照标题、段落顺序和表格单元格",
+        "risks": [],
+        "human": true
+      },
+      "requires": [
+        "py:bs4"
+      ],
+      "scope": [],
+      "summary": "提取本地网页正文、标题与表格文本 / extract readable text from HTML",
+      "tags": [
+        "网页转文字",
+        "HTML 转 TXT",
+        "去标签",
+        "抽取正文",
+        "网页提取"
+      ]
+    },
     "inkscape.export": {
       "documentation": "docs/desktop.md",
       "engine": "Inkscape CLI",
@@ -7342,6 +7765,68 @@
         "图层堆栈",
         "GIMP",
         "缩略图"
+      ]
+    },
+    "markdown.html": {
+      "documentation": "docs/textdata.md",
+      "engine": "markdown-it-py",
+      "example": {
+        "src": "article.md",
+        "toc": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "UTF-8 的 MD、Markdown 或 TXT 文件，最多 256 KiB"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "浏览器标题，默认取首个一级标题"
+          },
+          "toc": {
+            "type": "boolean",
+            "default": true,
+            "description": "有多个二级标题时加入本页目录"
+          }
+        },
+        "required": [
+          "src"
+        ],
+        "additionalProperties": false
+      },
+      "name": "markdown.html",
+      "outputs": [
+        "html",
+        "title",
+        "headings",
+        "images_omitted",
+        "links_removed"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "离线阅读页结构清楚，目录可定位",
+        "improve": "统一标题层级，核查链接和图片依赖",
+        "check": "离线打开检查目录跳转、表格、代码块和省略项",
+        "risks": [],
+        "human": true
+      },
+      "requires": [
+        "py:markdown_it"
+      ],
+      "scope": [],
+      "summary": "将 Markdown 排版成独立离线阅读页 / render Markdown to self-contained HTML",
+      "tags": [
+        "Markdown 转 HTML",
+        "MD 转网页",
+        "打印",
+        "离线阅读",
+        "排版",
+        "目录"
       ]
     },
     "music.analyze": {
@@ -11074,6 +11559,200 @@
         "agent"
       ]
     },
+    "qr.qrcode": {
+      "documentation": "docs/textdata.md",
+      "engine": "python-qrcode + ZXing-C++",
+      "example": {
+        "text": "AI 工作台 · 离线作品 2026 / A-008",
+        "error": "Q",
+        "scale": 10,
+        "border": 4,
+        "dark": "#15364A"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2953,
+            "description": "保留空白的 UTF-8 文本。L/M/Q/H 分别最多 2953/2331/1663/1273 字节"
+          },
+          "error": {
+            "type": "string",
+            "enum": [
+              "L",
+              "M",
+              "Q",
+              "H"
+            ],
+            "default": "M",
+            "description": "纠错级别，H 最高"
+          },
+          "scale": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 16,
+            "default": 10,
+            "description": "一个模块的像素边长"
+          },
+          "border": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 16,
+            "default": 4,
+            "description": "四周留白宽度，以模块计"
+          },
+          "dark": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "maxLength": 7,
+            "default": "#000000",
+            "description": "前景色，深色 #RRGGBB"
+          },
+          "light": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "maxLength": 7,
+            "default": "#FFFFFF",
+            "description": "背景色，浅色 #RRGGBB"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "name": "qr.qrcode",
+      "outputs": [
+        "image",
+        "version",
+        "width",
+        "height",
+        "error",
+        "verified"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "二维码边界完整且回读内容一致",
+        "improve": "按展示尺寸选模块大小、纠错级别和明暗对比",
+        "check": "按目标尺寸独立解码，逐字节比对内容和静区",
+        "risks": [],
+        "human": false
+      },
+      "requires": [
+        "py:qrcode",
+        "py:PIL",
+        "py:zxingcpp"
+      ],
+      "scope": [],
+      "summary": "生成二维码 PNG 并独立回读 / create and verify QR code with python-qrcode",
+      "tags": [
+        "生成二维码",
+        "制作二维码",
+        "彩色二维码",
+        "验码",
+        "QR",
+        "qrcode"
+      ]
+    },
+    "qr.segno": {
+      "documentation": "docs/textdata.md",
+      "engine": "Segno + ZXing-C++",
+      "example": {
+        "text": "AI 工作台 · 离线作品 2026 / A-008",
+        "error": "Q",
+        "scale": 10,
+        "border": 4,
+        "dark": "#15364A"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2953,
+            "description": "保留空白的 UTF-8 文本。L/M/Q/H 分别最多 2953/2331/1663/1273 字节"
+          },
+          "error": {
+            "type": "string",
+            "enum": [
+              "L",
+              "M",
+              "Q",
+              "H"
+            ],
+            "default": "M",
+            "description": "纠错级别，H 最高"
+          },
+          "scale": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 16,
+            "default": 10,
+            "description": "一个模块的像素边长"
+          },
+          "border": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 16,
+            "default": 4,
+            "description": "四周留白宽度，以模块计"
+          },
+          "dark": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "maxLength": 7,
+            "default": "#000000",
+            "description": "前景色，深色 #RRGGBB"
+          },
+          "light": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "maxLength": 7,
+            "default": "#FFFFFF",
+            "description": "背景色，浅色 #RRGGBB"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "name": "qr.segno",
+      "outputs": [
+        "image",
+        "version",
+        "width",
+        "height",
+        "error",
+        "verified"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "二维码边界完整且回读内容一致",
+        "improve": "按展示尺寸选模块大小、纠错级别和明暗对比",
+        "check": "按目标尺寸独立解码，逐字节比对内容和静区",
+        "risks": [],
+        "human": false
+      },
+      "requires": [
+        "py:segno",
+        "py:PIL",
+        "py:zxingcpp"
+      ],
+      "scope": [],
+      "summary": "生成二维码 PNG 并独立回读 / create and verify QR code with Segno",
+      "tags": [
+        "生成二维码",
+        "制作二维码",
+        "彩色二维码",
+        "验码",
+        "QR",
+        "Segno"
+      ]
+    },
     "quality.prettier": {
       "documentation": "docs/quality.md",
       "engine": "Prettier + Node.js",
@@ -14712,6 +15391,104 @@
         "曝光表",
         "停格",
         "PNG序列"
+      ]
+    },
+    "text.match": {
+      "documentation": "docs/textdata.md",
+      "engine": "RapidFuzz + Unicode NFKC",
+      "example": {
+        "queries": [
+          "ＡＢＣ 123",
+          "富士苹果"
+        ],
+        "choices": [
+          "abc 123",
+          "富士苹果礼盒",
+          "青苹果"
+        ]
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "choices": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5000,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "候选名单。与 src 二选一"
+          },
+          "src": {
+            "type": "string",
+            "format": "file",
+            "description": "UTF-8 文本名单，每行一个候选项。与 choices 二选一"
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 70
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "ratio",
+              "token_sort"
+            ],
+            "default": "ratio",
+            "description": "ratio 保留顺序，token_sort 按空白分词并排序后比对"
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "additionalProperties": false
+      },
+      "name": "text.match",
+      "outputs": [
+        "report",
+        "results",
+        "matched"
+      ],
+      "pack": "textdata",
+      "quality": {
+        "target": "相似候选按分值排列，并列项明确",
+        "improve": "用已知匹配与易混名称校准算法和阈值",
+        "check": "用标注样例复核漏配与误配，人工核查并列项",
+        "risks": [],
+        "human": true
+      },
+      "requires": [
+        "py:rapidfuzz"
+      ],
+      "scope": [],
+      "summary": "按相似度查找候选名称，标注并列项 / fuzzy match names against a local list",
+      "tags": [
+        "模糊匹配",
+        "名称对齐",
+        "相似文本",
+        "近似查找",
+        "fuzzy",
+        "RapidFuzz"
       ]
     },
     "three.extrude": {

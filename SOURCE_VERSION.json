@@ -28,20 +28,21 @@
     "search",
     "sound",
     "speech",
+    "textdata",
     "three",
     "vfx",
     "video",
     "visual",
     "webqa"
   ],
-  "included_operation_count": 189,
+  "included_operation_count": 200,
   "kind": "offline source review candidate",
   "local_edits": [
     "aiwb/catalog.py",
     "docs/post.md"
   ],
   "project": "AI Workbench",
-  "project_license": "unconfirmed",
+  "project_license": "MIT",
   "scope": "Source subset. Requires separate rights review. No binaries. No user state. No release verification claims.",
   "source_active_manifest_sha256": "699459d7761cb35e726e95199131b8efcbb63a749205c177de8c64a5b8bef1dd",
   "source_active_version": "1.2.0+workbench.20261228.031046.a3e40605",
