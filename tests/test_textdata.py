@@ -1,4 +1,4 @@
-"""End-to-end checks against the bundled, offline engines."""
+"""Offline test cases require separately provided Python dependencies and the included font fixture."""
 import json
 from pathlib import Path
 import tempfile
@@ -270,7 +270,7 @@ class TextData(unittest.TestCase):
         self.assertNotIn("example.invalid", Path(out["report"]).read_text("utf-8"))
 
     def test_font_coverage_does_not_render_or_install_fonts(self):
-        bundled = ROOT / "vendor/barcode/fonts/DejaVuSansMono.ttf"
+        bundled = ROOT / "examples/textdata/fonts/DejaVuSansMono.ttf"
         src = self.make("sample.ttf", bundled.read_bytes())
         out = self.call("font.coverage", src=src, text="ABC 你好你\n")
         self.assertEqual(out["checked"], 5)

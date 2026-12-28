@@ -1,0 +1,26 @@
+:root {
+  --ink: #15364a;
+  --paper: #faf5ed;
+  --leaf: #28735d;
+  --sun: #feb657;
+  --flower: #d45957;
+  --glass: rgb(21 54 74 / 18%);
+  --sky: #6cbab9;
+  --clay: #be7255;
+}
+
+body {
+  color: #15364A;
+  background: var(--paper, #faf5ed);
+}
+
+h2 { color: var(--leaf, #28735d); }
+.card {
+  background: linear-gradient(105deg, #6cbab9, #feb657);
+  box-shadow: 0 3px 12px var(--glass);
+}
+
+@media print {
+  .card { border: 1px solid #15364a; }
+}
+

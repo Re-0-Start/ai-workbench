@@ -1,0 +1,11 @@
+# 春日集市的展位与备货量
+- booth: "A-008"
+  name: 山茶手记
+  stock: 24
+- booth: "A-009"
+  name: 柠檬香片
+  stock: 12
+- booth: "B-021"
+  name: 海风明信片
+  stock: 60
+

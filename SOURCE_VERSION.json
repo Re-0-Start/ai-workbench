@@ -39,11 +39,14 @@
   "kind": "offline source review candidate",
   "local_edits": [
     "aiwb/catalog.py",
-    "docs/post.md"
+    "docs/post.md",
+    "docs/textdata.md",
+    "tests/test_textdata.py",
+    "examples/textdata/field-kit.json"
   ],
   "project": "AI Workbench",
   "project_license": "MIT",
-  "scope": "Source subset. Requires separate rights review. No binaries. No user state. No release verification claims.",
+  "scope": "Source subset with six textdata example inputs and one unmodified DejaVu Sans Mono 2.30 font under its own notices. No dependency packages, executables, generated previews or user state. All 11 textdata operations and 18 test methods remain unrun.",
   "source_active_manifest_sha256": "699459d7761cb35e726e95199131b8efcbb63a749205c177de8c64a5b8bef1dd",
   "source_active_version": "1.2.0+workbench.20261228.031046.a3e40605",
   "source_release_sha256": "6febc351455d72ce697f8e132cf8d4686abf631230f3c9d8dad4ac71a95d6c89",

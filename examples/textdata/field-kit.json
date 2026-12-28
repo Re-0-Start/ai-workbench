@@ -1,0 +1,118 @@
+{
+  "name": "春日集市 · 出摊清单与标签",
+  "steps": [
+    {
+      "id": "items",
+      "op": "data.convert",
+      "params": {
+        "src": "examples/textdata/items.yaml"
+      }
+    },
+    {
+      "id": "check",
+      "op": "data.validate",
+      "params": {
+        "src": "$items.data",
+        "schema": "examples/textdata/items.schema.json"
+      }
+    },
+    {
+      "id": "names",
+      "op": "text.match",
+      "params": {
+        "queries": [
+          "山茶手纪",
+          "海风明信片",
+          "海盐挂件"
+        ],
+        "choices": [
+          "山茶手记",
+          "柠檬香片",
+          "海风明信片"
+        ],
+        "threshold": 70
+      }
+    },
+    {
+      "id": "page",
+      "op": "markdown.html",
+      "params": {
+        "src": "examples/textdata/article.md"
+      }
+    },
+    {
+      "id": "plain",
+      "op": "html.text",
+      "params": {
+        "src": "$page.html"
+      }
+    },
+    {
+      "id": "colors",
+      "op": "css.palette",
+      "params": {
+        "src": "examples/textdata/theme.css"
+      }
+    },
+    {
+      "id": "font",
+      "op": "font.coverage",
+      "params": {
+        "src": "examples/textdata/fonts/DejaVuSansMono.ttf",
+        "text": "春日集市 · Spring Market / A-008"
+      }
+    },
+    {
+      "id": "first",
+      "op": "qr.segno",
+      "params": {
+        "text": "AI 工作台 · 离线作品 2026 / A-008",
+        "error": "Q",
+        "scale": 10,
+        "border": 4,
+        "dark": "#15364A"
+      }
+    },
+    {
+      "id": "second",
+      "op": "qr.qrcode",
+      "params": {
+        "text": "AI 工作台 · 离线作品 2026 / A-008",
+        "error": "Q",
+        "scale": 10,
+        "border": 4,
+        "dark": "#15364A"
+      }
+    },
+    {
+      "id": "readFirst",
+      "op": "barcode.decode",
+      "params": {
+        "src": "$first.image"
+      }
+    },
+    {
+      "id": "readSecond",
+      "op": "barcode.decode",
+      "params": {
+        "src": "$second.image"
+      }
+    },
+    {
+      "id": "tag",
+      "op": "barcode.create",
+      "params": {
+        "format": "code128",
+        "text": "A-008-CAMELLIA"
+      }
+    },
+    {
+      "id": "readTag",
+      "op": "barcode.decode",
+      "params": {
+        "src": "$tag.image"
+      }
+    }
+  ]
+}
+
